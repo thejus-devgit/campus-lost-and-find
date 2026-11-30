@@ -1,0 +1,208 @@
+/* ============ 1. RVU THEME: CSS VARIABLES ============ */
+:root {
+  --rvu-navy:   #212d3a;
+  --rvu-navy-2: #2c3b4c;
+  --rvu-gold:   #d4a94f;
+  --rvu-gold-2: #f2b705;     /* bright gold used for headings on navy */
+  --rvu-brown:  #8a5a0a;     /* sub-headings on cream */
+  --rvu-cream:  #f6efe0;
+  --rvu-line:   #e3d3ac;
+
+  /* tell Bootstrap about our colours */
+  --bs-body-font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  --bs-body-color: #1f2933;
+  --bs-link-color: var(--rvu-brown);
+  --bs-link-hover-color: var(--rvu-navy);
+}
+
+/* ============ 2. ELEMENT SELECTORS ============ */
+body {
+  background: linear-gradient(135deg, #fdfbf6 0%, #f6efe0 100%) fixed;
+  font-size: 1.05rem;
+}
+h1, h2, h3, h4, h5 { font-family: "Times New Roman", Georgia, serif; font-weight: 700; color: var(--rvu-navy); }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--rvu-gold-2); outline-offset: 2px; }
+
+/* ============ 3. BOOTSTRAP BUTTONS RE-COLOURED (specificity: class > element) ============ */
+.btn-primary {
+  --bs-btn-color: var(--rvu-navy);
+  --bs-btn-bg: var(--rvu-gold);
+  --bs-btn-border-color: var(--rvu-gold);
+  --bs-btn-hover-color: var(--rvu-navy);
+  --bs-btn-hover-bg: #e2bd6c;
+  --bs-btn-hover-border-color: #e2bd6c;
+  --bs-btn-active-color: var(--rvu-navy);
+  --bs-btn-active-bg: #c29a42;
+  --bs-btn-active-border-color: #c29a42;
+  --bs-btn-focus-shadow-rgb: 212, 169, 79;
+  font-weight: 700;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--rvu-navy);
+  --bs-btn-border-color: var(--rvu-navy);
+  --bs-btn-hover-color: var(--rvu-gold);
+  --bs-btn-hover-bg: var(--rvu-navy);
+  --bs-btn-hover-border-color: var(--rvu-navy);
+  --bs-btn-active-color: var(--rvu-gold);
+  --bs-btn-active-bg: var(--rvu-navy);
+  --bs-btn-active-border-color: var(--rvu-navy);
+  --bs-btn-focus-shadow-rgb: 33, 45, 58;
+  font-weight: 600;
+}
+.btn-navy {
+  --bs-btn-color: var(--rvu-gold);
+  --bs-btn-bg: var(--rvu-navy);
+  --bs-btn-border-color: var(--rvu-navy);
+  --bs-btn-hover-color: var(--rvu-navy);
+  --bs-btn-hover-bg: var(--rvu-gold);
+  --bs-btn-hover-border-color: var(--rvu-gold);
+  --bs-btn-active-color: var(--rvu-navy);
+  --bs-btn-active-bg: #c29a42;
+  --bs-btn-active-border-color: #c29a42;
+  font-weight: 700;
+}
+
+/* ============ 4. TOP BAR + NAVBAR ============ */
+.topbar { background: #151e28; color: #cfd6de; font-size: .85rem; }
+.topbar a { color: var(--rvu-gold); text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.ai-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: rgba(212, 169, 79, .14);
+  border: 1px solid rgba(212, 169, 79, .4);
+  color: var(--rvu-gold-2);
+  border-radius: 999px;
+  padding: .1rem .6rem;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.site-nav { background: var(--rvu-navy); border-bottom: 4px solid var(--rvu-gold); }
+.rvu-logo { height: 48px; width: auto; display: block; object-fit: contain; }
+.wordmark { display: inline-flex; flex-direction: column; line-height: 1; text-decoration: none; }
+.wordmark .rv  { font: 800 1.15rem/1 Arial, sans-serif; color: #fff; letter-spacing: .5px; }
+.wordmark .uni { font: 800 1.15rem/1.1 Arial, sans-serif; color: #fff; letter-spacing: .5px; border-bottom: 3px solid var(--rvu-gold); padding-bottom: 2px; }
+.wordmark .tag { font: italic .62rem/1.5 Georgia, serif; color: var(--rvu-gold); letter-spacing: 2px; margin-top: 2px; }
+.brand-title { font-family: "Times New Roman", Georgia, serif; color: var(--rvu-gold-2); font-weight: 700; font-size: 1.15rem; border-left: 2px solid var(--rvu-gold); padding-left: 12px; margin-left: 12px; }
+.site-nav .nav-link { color: #e8edf2; font-weight: 600; border-radius: 6px; }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus { color: var(--rvu-gold); }
+
+/* ============ 5. HERO CAROUSEL (no autoplay, per notes) ============ */
+.hero-slide {
+  min-height: 380px;
+  color: #fff;
+  display: flex; align-items: center;
+  background:
+    repeating-linear-gradient(115deg, rgba(212,169,79,.07) 0 2px, transparent 2px 22px),
+    linear-gradient(135deg, var(--rvu-navy) 0%, var(--rvu-navy-2) 60%, #3a4d63 100%);
+}
+.hero-slide.s2 { background:
+    repeating-linear-gradient(115deg, rgba(212,169,79,.07) 0 2px, transparent 2px 22px),
+    linear-gradient(135deg, #2c3b4c 0%, #3a4d63 100%); }
+.hero-slide.s3 { background:
+    repeating-linear-gradient(115deg, rgba(212,169,79,.09) 0 2px, transparent 2px 22px),
+    linear-gradient(135deg, #1a242f 0%, var(--rvu-navy) 100%); }
+.hero-slide h1, .hero-slide h2 { color: var(--rvu-gold-2); font-size: clamp(2rem, 5vw, 3.2rem); }
+.hero-slide .lead { max-width: 640px; color: #e8edf2; }
+.hero-slide .inner { padding: 3rem 4rem 5rem; }
+.carousel-indicators { margin-bottom: 3.6rem; }
+.carousel-indicators [data-bs-target] { background-color: var(--rvu-gold); }
+.carousel-control-prev, .carousel-control-next { width: 6%; }
+
+.search-card {
+  margin-top: -3rem; position: relative; z-index: 5;
+  background: #fff; border: 1px solid var(--rvu-line); border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(33,45,58,.18);
+}
+
+/* ============ 6. RVU SECTION HEADING (angled navy banner) ============ */
+.section-tag {
+  display: inline-block;
+  background: var(--rvu-navy); color: var(--rvu-gold-2);
+  font-size: 1.6rem; padding: .45rem 3rem .45rem 1.4rem; margin-bottom: .6rem;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+.section-intro { color: #5b6773; }
+section { scroll-margin-top: 90px; }
+
+/* ============ 7. STATS ============ */
+.stat { background: #fff; border: 1px solid var(--rvu-line); border-top: 4px solid var(--rvu-gold); border-radius: .9rem; text-align: center; padding: 1rem .5rem; height: 100%; }
+.stat strong { display: block; font: 700 2rem "Times New Roman", Georgia, serif; color: var(--rvu-navy); }
+.stat span { color: var(--rvu-brown); font-weight: 600; font-size: .9rem; }
+
+/* ============ 8. HOW IT WORKS ============ */
+.step-card { background: #f5ede0; border: 1px solid var(--rvu-line); border-radius: 1rem; padding: 1.3rem; height: 100%; }
+.step-no { width: 56px; height: 56px; background: var(--rvu-navy); color: var(--rvu-gold); font: 700 1.9rem/56px "Times New Roman", Georgia, serif; text-align: center; margin-bottom: .8rem; box-shadow: 2px 3px 6px rgba(0,0,0,.25); }
+.step-card h3 { font-size: 1.3rem; }
+.step-card p { margin: 0; }
+
+/* ============ 9. ITEM CARDS ============ */
+.item-card { border: 1px solid var(--rvu-line); border-radius: 1rem; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.item-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(33,45,58,.16); }
+.thumb { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.t1 { background: linear-gradient(135deg, #2c3b4c, #6b829c); }
+.t2 { background: linear-gradient(135deg, #8a5a0a, #e2bd6c); }
+.t3 { background: linear-gradient(135deg, #1f5f4a, #7fc3a8); }
+.t4 { background: linear-gradient(135deg, #6d3b5e, #d1a3c6); }
+.item-card .meta { font-size: .78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--rvu-brown); }
+.item-card .desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; }
+.item-card.done { opacity: .75; }
+.item-card.done .thumb::after { content: "RETURNED"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(33,45,58,.65); color: #fff; font-weight: 800; letter-spacing: 3px; }
+.empty-box { background: #fff; border: 2px dashed var(--rvu-line); border-radius: 1rem; text-align: center; padding: 2.5rem 1rem; color: #5b6773; }
+.empty-box strong { display: block; font-size: 1.2rem; color: var(--rvu-navy); }
+.ai-note-box {
+  background: #fdf8ec;
+  border: 1px solid var(--rvu-line);
+  border-left: 3px solid var(--rvu-gold);
+  border-radius: .5rem;
+  padding: .45rem .6rem;
+  font-size: .82rem;
+}
+
+/* ============ 10. TABLE ============ */
+.log-table thead th { background: var(--rvu-navy); color: var(--rvu-gold-2); text-transform: uppercase; font-size: .8rem; letter-spacing: 1px; white-space: nowrap; }
+.log-table caption { color: var(--rvu-navy); font-weight: 700; caption-side: top; }
+.log-table td, .log-table th { vertical-align: middle; }
+
+/* ============ 11. FORM ============ */
+.form-box { background: #fff; border: 1px solid var(--rvu-line); border-radius: 1rem; box-shadow: 0 8px 22px rgba(33,45,58,.08); padding: 1.6rem; }
+fieldset { border: 1px dashed var(--rvu-gold); border-radius: .7rem; padding: 1rem 1.1rem 1.2rem; margin-bottom: 1.2rem; }
+legend { float: none; width: auto; padding: 0 .6rem; margin: 0; font: 700 1.1rem "Times New Roman", Georgia, serif; color: var(--rvu-brown); }
+.form-control:focus, .form-select:focus { border-color: var(--rvu-gold); box-shadow: 0 0 0 .25rem rgba(212,169,79,.3); }
+.form-check-input:checked { background-color: var(--rvu-navy); border-color: var(--rvu-navy); }
+.was-validated #typeGroup:has(input:invalid) + .invalid-feedback { display: block; }
+#photoPreview { max-height: 140px; width: auto; border-radius: .6rem; border: 1px solid var(--rvu-line); }
+
+/* ============ 12. ASIDE + AI CHAT ============ */
+.aside-card { border: 1px solid var(--rvu-line); border-top: 4px solid var(--rvu-gold); border-radius: .9rem; overflow: hidden; }
+.accordion { --bs-accordion-active-bg: #f5ede0; --bs-accordion-active-color: var(--rvu-navy); --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(212,169,79,.3); }
+.ai-chat-answer {
+  background: #f9f4e8;
+  border: 1px solid var(--rvu-line);
+  border-radius: .6rem;
+  padding: .7rem .8rem;
+  font-size: .9rem;
+  white-space: pre-line;
+  max-height: 220px;
+  overflow-y: auto;
+}
+@media (min-width: 992px) { .aside-sticky { position: sticky; top: 90px; } }
+
+/* ============ 13. FOOTER ============ */
+footer { background: var(--rvu-navy); color: #cfd6de; border-radius: 28px 28px 0 0; border-bottom: 6px solid var(--rvu-gold); margin-top: 3rem; }
+footer h3 { color: var(--rvu-gold-2); font-size: 1.15rem; }
+footer a { color: var(--rvu-gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; color: #fff; }
+.copyright { border-top: 1px solid #3a4b5d; font-size: .85rem; }
+
+/* ============ 14. RESPONSIVE ============ */
+@media (max-width: 767.98px) {
+  .hero-slide .inner { padding: 2.2rem 2.6rem 4.6rem; }
+  .form-box { padding: 1rem; }
+  .rvu-logo { height: 38px; }
+  .brand-title { display: none; }
+}

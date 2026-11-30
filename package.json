@@ -1,0 +1,14 @@
+{
+  "name": "campus-lost-found-portal",
+  "version": "1.0.0",
+  "description": "AI-powered Campus Lost & Found Portal for RV University (CS1309 Web Technology Mini Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

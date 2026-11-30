@@ -1,0 +1,71 @@
+Microsoft Windows [Version 10.0.26100.9711]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\theju>cd /d "%USERPROFILE%\OneDrive\Desktop\campus-lost-found-portal"
+
+C:\Users\theju\OneDrive\Desktop\campus-lost-found-portal>npm start
+
+> campus-lost-found-portal@1.0.0 start
+> node server.js
+
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at app.listen (C:\Users\theju\OneDrive\Desktop\campus-lost-found-portal\node_modules\express\lib\application.js:635:24)
+    at Object.<anonymous> (C:\Users\theju\OneDrive\Desktop\campus-lost-found-portal\server.js:252:5)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+
+Node.js v26.13.1
+
+C:\Users\theju\OneDrive\Desktop\campus-lost-found-portal>^A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+http://localhost:3000/#items
+
+
+
+
+cd /d "%USERPROFILE%\OneDrive\Desktop\campus-lost-found-portal
+
+
+npm start
+
+
+
