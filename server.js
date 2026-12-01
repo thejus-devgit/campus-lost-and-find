@@ -38,6 +38,8 @@ app.use(express.static(path.join(__dirname, "public")));
 
 /* ======================== VALIDATION HELPERS ======================== */
 
+const VALID_ROLES = ["Student", "Faculty", "Staff", "Campus Support / Visitor"];
+
 function validateReportPayload(body) {
   const errors = [];
   const type = body?.type;
@@ -47,6 +49,7 @@ function validateReportPayload(body) {
   const location = String(body?.location || "").trim();
   const desc = String(body?.desc || "").trim();
   const name = String(body?.name || "").trim();
+  const role = String(body?.role || "").trim();
   const usn = String(body?.usn || "").trim().toUpperCase();
   const email = String(body?.email || "").trim();
   const phone = String(body?.phone || "").trim();
@@ -59,7 +62,8 @@ function validateReportPayload(body) {
   if (!location) errors.push("Location is required.");
   if (desc.length < 10) errors.push("Description must be at least 10 characters.");
   if (!/^[A-Za-z ]{3,}$/.test(name)) errors.push("Name must contain letters/spaces (min 3 chars).");
-  if (!/^[A-Z0-9]{8,15}$/.test(usn)) errors.push("USN must be 8-15 alphanumeric characters.");
+  if (!VALID_ROLES.includes(role)) errors.push("Please select your role on campus.");
+  if (usn && !/^[A-Z0-9-]{3,20}$/.test(usn)) errors.push("USN / ID must be 3-20 letters, digits, or hyphens.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Valid email is required.");
   if (!/^[6-9]\d{9}$/.test(phone)) errors.push("Valid 10-digit Indian mobile number is required.");
   if (photo && !photo.startsWith("data:image/")) errors.push("Photo must be a valid image data URL.");
@@ -76,6 +80,7 @@ function validateReportPayload(body) {
       desc,
       photo,
       name,
+      role,
       usn,
       email,
       phone,

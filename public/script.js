@@ -173,7 +173,10 @@ const renderCards = () => {
     body.appendChild(title);
     body.appendChild(el("p", "mb-2 small", `📍 ${type === "found" ? "Found at" : "Lost at"} ${place}`));
     body.appendChild(el("p", "card-text desc", it.desc));
-    body.appendChild(el("p", "small text-secondary mb-2", `Reported by ${it.name} (${it.usn})`));
+    const reporterParts = [it.name];
+    if (it.role) reporterParts.push(it.role);
+    const idSuffix = it.usn ? ` (${it.usn})` : "";
+    body.appendChild(el("p", "small text-secondary mb-2", `Reported by ${reporterParts.join(" · ")}${idSuffix}`));
 
     // AI search reason badge when semantic search is active
     const searchInfo = aiSearchResults?.get(id);
@@ -453,6 +456,7 @@ form.addEventListener("submit", async e => {
     desc: data.get("desc").trim(),
     photo: photoData,
     name: data.get("name").trim(),
+    role: data.get("role"),
     usn: data.get("usn").trim().toUpperCase(),
     email: data.get("email").trim(),
     phone: data.get("phone").trim()

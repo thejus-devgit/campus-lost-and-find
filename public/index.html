@@ -310,19 +310,31 @@
                     </div>
 
                     <div class="col-md-6">
-                      <label for="usn" class="form-label fw-semibold">USN / Roll No <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" id="usn" name="usn" placeholder="e.g. 2RUA26CAM0094"
-                             required pattern="[A-Za-z0-9]{8,15}">
-                      <div class="invalid-feedback">8 to 15 letters or digits, no spaces.</div>
+                      <label for="role" class="form-label fw-semibold">Role / Affiliation <span class="text-danger">*</span></label>
+                      <select class="form-select" id="role" name="role" required>
+                        <option value="">-- Select role --</option>
+                        <option>Student</option>
+                        <option>Faculty</option>
+                        <option>Staff</option>
+                        <option>Campus Support / Visitor</option>
+                      </select>
+                      <div class="invalid-feedback">Please select your role on campus.</div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-md-4">
+                      <label for="usn" class="form-label fw-semibold">USN / ID No <span class="text-secondary fw-normal">(optional)</span></label>
+                      <input type="text" class="form-control" id="usn" name="usn" placeholder="e.g. 2RUA26CAM0094 or Staff ID"
+                             pattern="[A-Za-z0-9\-]{3,20}">
+                      <div class="invalid-feedback">3 to 20 letters, digits, or hyphens (no spaces).</div>
+                    </div>
+
+                    <div class="col-md-4">
                       <label for="email" class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
                       <input type="email" class="form-control" id="email" name="email" placeholder="you@college.edu" required>
                       <div class="invalid-feedback">Enter a valid email address.</div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                       <label for="phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
                       <input type="tel" class="form-control" id="phone" name="phone" placeholder="10-digit number"
                              required pattern="[6-9][0-9]{9}">
